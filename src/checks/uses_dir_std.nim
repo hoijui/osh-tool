@@ -87,7 +87,9 @@ while 1.0 means the checked project follows the standard perfectly):\n"""
     # and report standard compliance factors
     var mostFittingStds: seq[JsonNode]
     if maxFactor == 0.0:
-      prefixText &= "This project does not comply at all with any of the directory standards (all compliance factors are 0.0)\n"
+      result = newCheckResult(config, CheckResultKind.Bad, CheckIssueSeverity.Middle,
+        some("No directory standard matched this project (compliance factor 0.0)."))
+      result.complianceFractionOverride = some(0.0'f32)
     else:
       for std in jsonRoot:
         let name = std["rating"]["name"].getStr()
